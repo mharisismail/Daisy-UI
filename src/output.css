@@ -7,17 +7,12 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-amber-200: oklch(92.4% 0.12 95.746);
+    --color-black: #000;
     --spacing: 0.25rem;
-    --container-sm: 24rem;
     --text-xl: 1.25rem;
     --text-xl--line-height: calc(1.75 / 1.25);
-    --text-2xl: 1.5rem;
-    --text-2xl--line-height: calc(2 / 1.5);
-    --text-5xl: 3rem;
-    --text-5xl--line-height: 1;
-    --font-weight-bold: 700;
-    --radius-lg: 0.5rem;
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
     --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -1149,14 +1144,8 @@
   .absolute {
     position: absolute;
   }
-  .fixed {
-    position: fixed;
-  }
   .relative {
     position: relative;
-  }
-  .top-0 {
-    top: calc(var(--spacing) * 0);
   }
   .top-1 {
     top: calc(var(--spacing) * 1);
@@ -1164,14 +1153,8 @@
   .top-1\/2 {
     top: calc(1/2 * 100%);
   }
-  .right-0 {
-    right: calc(var(--spacing) * 0);
-  }
   .right-5 {
     right: calc(var(--spacing) * 5);
-  }
-  .left-0 {
-    left: calc(var(--spacing) * 0);
   }
   .left-5 {
     left: calc(var(--spacing) * 5);
@@ -1254,6 +1237,12 @@
   .z-1 {
     z-index: 1;
   }
+  .col-span-1 {
+    grid-column: span 1 / span 1;
+  }
+  .col-span-12 {
+    grid-column: span 12 / span 12;
+  }
   .filter {
     @layer daisyui.component {
       display: flex;
@@ -1317,9 +1306,6 @@
       flex: none;
       scroll-snap-align: start;
     }
-  }
-  .box-border {
-    box-sizing: border-box;
   }
   .badge {
     @layer daisyui.component {
@@ -1510,9 +1496,6 @@
   .h-5 {
     height: calc(var(--spacing) * 5);
   }
-  .h-96 {
-    height: calc(var(--spacing) * 96);
-  }
   .w-5 {
     width: calc(var(--spacing) * 5);
   }
@@ -1580,20 +1563,20 @@
       }
     }
   }
+  .cursor-pointer {
+    cursor: pointer;
+  }
   .resize {
     resize: both;
   }
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .grid-cols-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .grid-cols-6 {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
   .flex-wrap {
     flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
   }
   .justify-between {
     justify-content: space-between;
@@ -1640,9 +1623,6 @@
       border-color: currentColor;
     }
   }
-  .bg-amber-200 {
-    background-color: var(--color-amber-200);
-  }
   .bg-base-100 {
     background-color: var(--color-base-100);
   }
@@ -1673,6 +1653,16 @@
       font-size: 0.625rem;
       padding-inline: calc(0.25rem * 2 - var(--border));
     }
+  }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
   }
   .text-xl {
     font-size: var(--text-xl);
@@ -1744,16 +1734,43 @@
     --tw-ease: var(--ease-in-out);
     transition-timing-function: var(--ease-in-out);
   }
+  .badge-info {
+    @layer daisyui.modifier {
+      --badge-color: var(--color-info);
+      --badge-fg: var(--color-info-content);
+    }
+  }
+  .badge-neutral {
+    @layer daisyui.modifier {
+      --badge-color: var(--color-neutral);
+      --badge-fg: var(--color-neutral-content);
+    }
+  }
   .badge-primary {
     @layer daisyui.modifier {
       --badge-color: var(--color-primary);
       --badge-fg: var(--color-primary-content);
     }
   }
-  .badge-secondary {
-    @layer daisyui.modifier {
-      --badge-color: var(--color-secondary);
-      --badge-fg: var(--color-secondary-content);
+  .hover\:cursor-pointer {
+    &:hover {
+      @media (hover: hover) {
+        cursor: pointer;
+      }
+    }
+  }
+  .hover\:cursor-text {
+    &:hover {
+      @media (hover: hover) {
+        cursor: text;
+      }
+    }
+  }
+  .hover\:text-black {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-black);
+      }
     }
   }
   .sm\:footer-horizontal {
@@ -1766,6 +1783,9 @@
       }
     }
   }
+}
+ {
+  themes: light --default, dark --prefersdark, cupcake;
 }
 @layer base {
   :where(:root),:root:has(input.theme-controller[value=light]:checked),[data-theme=light] {
